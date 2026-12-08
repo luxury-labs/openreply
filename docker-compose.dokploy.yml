@@ -28,7 +28,9 @@ services:
       - openreply-pg:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U openreply"]
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 120s
       timeout: 5s
       retries: 10
     mem_limit: 512m
@@ -41,7 +43,9 @@ services:
       - openreply-redis:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
+      interval: 30s
+      start_interval: 5s
+      start_period: 120s
       timeout: 5s
       retries: 10
     mem_limit: 256m
